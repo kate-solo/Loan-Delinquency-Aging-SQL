@@ -1,0 +1,22 @@
+version: 2
+models:
+  - name: dim_lender
+    columns:
+      - name: lender_id
+        data_tests: [unique, not_null]
+  - name: dim_loan_type
+    columns:
+      - name: loan_type_id
+        data_tests: [unique, not_null]
+  - name: fct_loan_month
+    columns:
+      - name: lender_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_lender'), field: lender_id}
+      - name: loan_type_id
+        data_tests:
+          - relationships:
+              arguments: {to: ref('dim_loan_type'), field: loan_type_id}
+      - name: balance
+        data_tests: [not_null]

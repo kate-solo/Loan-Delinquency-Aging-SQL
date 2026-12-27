@@ -1,0 +1,464 @@
+{
+  "size": {
+    "months": 142,
+    "first_month": "2015-01-31",
+    "last_month": "2026-10-31",
+    "rows": 89132,
+    "lenders": 69,
+    "balance_now": 833500913947725.8
+  },
+  "loan_types": [
+    {
+      "loan_type": "Payroll loan",
+      "segment": "Consumer",
+      "late_share": 0.02682068488937492,
+      "roll_30_to_60": 0.7157711954513282,
+      "roll_60_to_90": 0.6709635403900456,
+      "reaches_90": 0.48025637540923843,
+      "avg_d31_60": 444897071639.21387,
+      "rank_by_late_share": 8,
+      "rank_by_roll": 2
+    },
+    {
+      "loan_type": "Credit card",
+      "segment": "Consumer",
+      "late_share": 0.05055389306227486,
+      "roll_30_to_60": 0.6614551450122452,
+      "roll_60_to_90": 0.7134149373158387,
+      "reaches_90": 0.4718919808161499,
+      "avg_d31_60": 583458329241.4191,
+      "rank_by_late_share": 7,
+      "rank_by_roll": 4
+    },
+    {
+      "loan_type": "Revolving credit",
+      "segment": "Consumer",
+      "late_share": 0.05180379480019773,
+      "roll_30_to_60": 0.6719396174078391,
+      "roll_60_to_90": 0.6377598655966171,
+      "reaches_90": 0.4285361200870658,
+      "avg_d31_60": 77951066407.9977,
+      "rank_by_late_share": 6,
+      "rank_by_roll": 3
+    },
+    {
+      "loan_type": "Microcredit, larger",
+      "segment": "Microcredit",
+      "late_share": 0.06009031019718997,
+      "roll_30_to_60": 0.6404646240739591,
+      "roll_60_to_90": 0.797644417336745,
+      "reaches_90": 0.5108630318942705,
+      "avg_d31_60": 69950476561.36923,
+      "rank_by_late_share": 5,
+      "rank_by_roll": 5
+    },
+    {
+      "loan_type": "Personal loan",
+      "segment": "Consumer",
+      "late_share": 0.06821696843683242,
+      "roll_30_to_60": 0.6313676342905383,
+      "roll_60_to_90": 0.6665810226677041,
+      "reaches_90": 0.42085768334467605,
+      "avg_d31_60": 1161089751243.9026,
+      "rank_by_late_share": 4,
+      "rank_by_roll": 6
+    },
+    {
+      "loan_type": "Car loan",
+      "segment": "Consumer",
+      "late_share": 0.06987525311968591,
+      "roll_30_to_60": 0.42257940748216444,
+      "roll_60_to_90": 0.44763430587305314,
+      "reaches_90": 0.18916103974452475,
+      "avg_d31_60": 439259076442.79614,
+      "rank_by_late_share": 3,
+      "rank_by_roll": 8
+    },
+    {
+      "loan_type": "Microcredit, small",
+      "segment": "Microcredit",
+      "late_share": 0.07017339754953,
+      "roll_30_to_60": 0.7210768997633592,
+      "roll_60_to_90": 0.833818775404877,
+      "reaches_90": 0.6012474575334295,
+      "avg_d31_60": 232188700824.77002,
+      "rank_by_late_share": 2,
+      "rank_by_roll": 1
+    },
+    {
+      "loan_type": "Other consumer",
+      "segment": "Consumer",
+      "late_share": 0.19104202976397716,
+      "roll_30_to_60": 0.5740299366850999,
+      "roll_60_to_90": 0.6066232437009341,
+      "reaches_90": 0.3482199021733572,
+      "avg_d31_60": 118113892565.56693,
+      "rank_by_late_share": 1,
+      "rank_by_roll": 7
+    }
+  ],
+  "payroll_vs_car_by_year": [
+    {
+      "year": 2015,
+      "payroll_late_share": 0.020407307100481678,
+      "car_late_share": 0.05692096507401769,
+      "payroll_roll": 0.5664290760239296,
+      "car_roll": 0.45649367339477515
+    },
+    {
+      "year": 2016,
+      "payroll_late_share": 0.02320260237797598,
+      "car_late_share": 0.06258568989775619,
+      "payroll_roll": 0.6032588415423298,
+      "car_roll": 0.48457189475093326
+    },
+    {
+      "year": 2017,
+      "payroll_late_share": 0.026158174603144027,
+      "car_late_share": 0.07449452655953076,
+      "payroll_roll": 0.60431292863593,
+      "car_roll": 0.490131933376144
+    },
+    {
+      "year": 2018,
+      "payroll_late_share": 0.026661800907229492,
+      "car_late_share": 0.08209654678910051,
+      "payroll_roll": 0.6222972007512589,
+      "car_roll": 0.49670746930174103
+    },
+    {
+      "year": 2019,
+      "payroll_late_share": 0.02502741169161814,
+      "car_late_share": 0.07171995200608022,
+      "payroll_roll": 0.6239384595187377,
+      "car_roll": 0.49192056373744814
+    },
+    {
+      "year": 2020,
+      "payroll_late_share": 0.02427890466681163,
+      "car_late_share": 0.06754008255530268,
+      "payroll_roll": 0.5830624348969047,
+      "car_roll": 0.48172126176190305
+    },
+    {
+      "year": 2021,
+      "payroll_late_share": 0.024085237570830705,
+      "car_late_share": 0.0662800741750564,
+      "payroll_roll": 0.6259047528455374,
+      "car_roll": 0.5079612061301461
+    },
+    {
+      "year": 2022,
+      "payroll_late_share": 0.023932645399803092,
+      "car_late_share": 0.05807270971626199,
+      "payroll_roll": 0.6469758649876921,
+      "car_roll": 0.4642369370076594
+    },
+    {
+      "year": 2023,
+      "payroll_late_share": 0.02806781047917076,
+      "car_late_share": 0.07797439659242099,
+      "payroll_roll": 0.6646476181651144,
+      "car_roll": 0.5018011378115077
+    },
+    {
+      "year": 2024,
+      "payroll_late_share": 0.030704027648742225,
+      "car_late_share": 0.09714423638868533,
+      "payroll_roll": 0.6817832852650206,
+      "car_roll": 0.4726627864486134
+    },
+    {
+      "year": 2025,
+      "payroll_late_share": 0.027754125120276484,
+      "car_late_share": 0.08562543356896474,
+      "payroll_roll": 0.7120178177083537,
+      "car_roll": 0.4349741313439719
+    },
+    {
+      "year": 2026,
+      "payroll_late_share": 0.02698953259544673,
+      "car_late_share": 0.068507347468544,
+      "payroll_roll": 0.7127579029369709,
+      "car_roll": 0.41945629503028375
+    }
+  ],
+  "payroll_vs_car_same_lender": [
+    {
+      "pair_no": 1,
+      "payroll_roll": 0.8602522995310187,
+      "car_roll": 0.4108867895422991
+    },
+    {
+      "pair_no": 2,
+      "payroll_roll": 0.7835985151018302,
+      "car_roll": 0.38069770283365295
+    },
+    {
+      "pair_no": 3,
+      "payroll_roll": 0.786926103900724,
+      "car_roll": 0.4812174775753576
+    },
+    {
+      "pair_no": 4,
+      "payroll_roll": 0.6884977363996031,
+      "car_roll": 0.4118476110241441
+    },
+    {
+      "pair_no": 5,
+      "payroll_roll": 0.7629984724731721,
+      "car_roll": 0.49678473562187797
+    },
+    {
+      "pair_no": 6,
+      "payroll_roll": 0.6877616058201454,
+      "car_roll": 0.4274833483138356
+    },
+    {
+      "pair_no": 7,
+      "payroll_roll": 0.680623589405196,
+      "car_roll": 0.5204571104497634
+    }
+  ],
+  "roll_rate_by_year": [
+    {
+      "year": 2015,
+      "late_share": 0.04697638063727758,
+      "roll": 0.5229050732137762,
+      "roll_same_mix": 0.5229129634498213
+    },
+    {
+      "year": 2016,
+      "late_share": 0.04979703679166652,
+      "roll": 0.5423559332332948,
+      "roll_same_mix": 0.5425734249834727
+    },
+    {
+      "year": 2017,
+      "late_share": 0.05824688176843568,
+      "roll": 0.5558985696328576,
+      "roll_same_mix": 0.5566605505614494
+    },
+    {
+      "year": 2018,
+      "late_share": 0.05861977847287637,
+      "roll": 0.5696723691248194,
+      "roll_same_mix": 0.5713172216022154
+    },
+    {
+      "year": 2019,
+      "late_share": 0.051694418754952176,
+      "roll": 0.5735164770611642,
+      "roll_same_mix": 0.5747757400975759
+    },
+    {
+      "year": 2020,
+      "late_share": 0.04730371796864422,
+      "roll": 0.5700166263186243,
+      "roll_same_mix": 0.5674323258652724
+    },
+    {
+      "year": 2021,
+      "late_share": 0.05499162987043456,
+      "roll": 0.6134485551635905,
+      "roll_same_mix": 0.6120345655977985
+    },
+    {
+      "year": 2022,
+      "late_share": 0.04823746558683537,
+      "roll": 0.6143533961685235,
+      "roll_same_mix": 0.6103419808757571
+    },
+    {
+      "year": 2023,
+      "late_share": 0.07424270601329042,
+      "roll": 0.6531645375626585,
+      "roll_same_mix": 0.6457507548452657
+    },
+    {
+      "year": 2024,
+      "late_share": 0.07898579446226363,
+      "roll": 0.6255756411224885,
+      "roll_same_mix": 0.626662499820007
+    },
+    {
+      "year": 2025,
+      "late_share": 0.059014933245029315,
+      "roll": 0.6119154220217099,
+      "roll_same_mix": 0.6135525647437472
+    },
+    {
+      "year": 2026,
+      "late_share": 0.049705912930060756,
+      "roll": 0.6188461945971405,
+      "roll_same_mix": 0.6165987515747108
+    }
+  ],
+  "call_list": [
+    {
+      "loan_type": "Personal loan",
+      "d31_60_now": 1186920814249.1,
+      "reaches_90": 0.42085768334467605,
+      "expected_past_90": 499524744198.4528,
+      "share_of_expected": 0.36125517401612905
+    },
+    {
+      "loan_type": "Credit card",
+      "d31_60_now": 671193171328.81,
+      "reaches_90": 0.4718919808161499,
+      "expected_past_90": 316730675128.6257,
+      "share_of_expected": 0.22905891347472532
+    },
+    {
+      "loan_type": "Payroll loan",
+      "d31_60_now": 456121813867.26,
+      "reaches_90": 0.48025637540923843,
+      "expected_past_90": 219055409072.9776,
+      "share_of_expected": 0.15842038025726687
+    },
+    {
+      "loan_type": "Microcredit, small",
+      "d31_60_now": 245882584517.88,
+      "reaches_90": 0.6012474575334295,
+      "expected_past_90": 147836278793.12393,
+      "share_of_expected": 0.10691486506239899
+    },
+    {
+      "loan_type": "Car loan",
+      "d31_60_now": 447561260474.57,
+      "reaches_90": 0.18916103974452475,
+      "expected_past_90": 84661153380.73973,
+      "share_of_expected": 0.0612267561360578
+    },
+    {
+      "loan_type": "Revolving credit",
+      "d31_60_now": 94662311875.09,
+      "reaches_90": 0.4285361200870658,
+      "expected_past_90": 40566219849.422844,
+      "share_of_expected": 0.02933739916006585
+    },
+    {
+      "loan_type": "Other consumer",
+      "d31_60_now": 106875529432.45999,
+      "reaches_90": 0.3482199021733572,
+      "expected_past_90": 37216186403.696976,
+      "share_of_expected": 0.02691466248995857
+    },
+    {
+      "loan_type": "Microcredit, larger",
+      "d31_60_now": 72733755212.11,
+      "reaches_90": 0.5108630318942705,
+      "expected_past_90": 37156986708.71422,
+      "share_of_expected": 0.02687184940339763
+    }
+  ],
+  "forecast_check": [
+    {
+      "loan_type": "Car loan",
+      "months": 129,
+      "error_roll_rate": 0.03647746759029624,
+      "error_same_as_now": 0.04090839783659428,
+      "roll_rate_wins": 0.49612403100775193
+    },
+    {
+      "loan_type": "Credit card",
+      "months": 129,
+      "error_roll_rate": 0.025662447175687664,
+      "error_same_as_now": 0.05325667782086918,
+      "roll_rate_wins": 0.6589147286821705
+    },
+    {
+      "loan_type": "Microcredit, larger",
+      "months": 129,
+      "error_roll_rate": 0.033242073827264074,
+      "error_same_as_now": 0.0947634148157861,
+      "roll_rate_wins": 0.7364341085271318
+    },
+    {
+      "loan_type": "Microcredit, small",
+      "months": 129,
+      "error_roll_rate": 0.025809543741716956,
+      "error_same_as_now": 0.07883323109733353,
+      "roll_rate_wins": 0.7829457364341085
+    },
+    {
+      "loan_type": "Other consumer",
+      "months": 129,
+      "error_roll_rate": 0.058658581753651795,
+      "error_same_as_now": 0.060852180325231986,
+      "roll_rate_wins": 0.5736434108527132
+    },
+    {
+      "loan_type": "Payroll loan",
+      "months": 129,
+      "error_roll_rate": 0.03259548861598338,
+      "error_same_as_now": 0.043794060564985804,
+      "roll_rate_wins": 0.5891472868217055
+    },
+    {
+      "loan_type": "Personal loan",
+      "months": 129,
+      "error_roll_rate": 0.03934126103398228,
+      "error_same_as_now": 0.04414915904217109,
+      "roll_rate_wins": 0.5503875968992248
+    },
+    {
+      "loan_type": "Revolving credit",
+      "months": 129,
+      "error_roll_rate": 0.04153249591312158,
+      "error_same_as_now": 0.05874404416488055,
+      "roll_rate_wins": 0.6124031007751938
+    }
+  ],
+  "published_check": [
+    {
+      "measure": "late share of all loans %",
+      "published": 5.0,
+      "ours": 4.985200770726882,
+      "source": "https://www.portafolio.co/economia/finanzas/utilidades-de-los-bancos-en-el-2023-se-desplomaron-en-43-599982",
+      "month": "2023-12-31"
+    },
+    {
+      "measure": "late share of all loans %",
+      "published": 5.2,
+      "ours": 5.1522917250949325,
+      "source": "https://www.portafolio.co/economia/finanzas/cartera-de-creditos-completo-dos-anos-de-variacion-negativa-630494",
+      "month": "2024-03-31"
+    },
+    {
+      "measure": "late consumer loans trillion pesos",
+      "published": 16.5,
+      "ours": 16.597175320749024,
+      "source": "https://www.elpais.com.co/economia/colombianos-son-buenas-pagas-y-se-ponen-al-dia-con-sus-creditos-2248.html",
+      "month": "2024-05-31"
+    },
+    {
+      "measure": "late share of all loans %",
+      "published": 5.1,
+      "ours": 5.086376622725842,
+      "source": "https://www.portafolio.co/economia/finanzas/por-segundo-mes-consecutivo-el-credito-muestra-cifras-reales-positivas-638326",
+      "month": "2024-06-30"
+    },
+    {
+      "measure": "late share of all loans %",
+      "published": 4.6,
+      "ours": 4.626515297348561,
+      "source": "https://www.portafolio.co/economia/finanzas/cartera-de-creditos-completo-dos-anos-de-variacion-negativa-630494",
+      "month": "2025-03-31"
+    },
+    {
+      "measure": "late consumer loans trillion pesos",
+      "published": 12.4,
+      "ours": 12.471727253042708,
+      "source": "https://www.elpais.com.co/economia/colombianos-son-buenas-pagas-y-se-ponen-al-dia-con-sus-creditos-2248.html",
+      "month": "2025-05-31"
+    },
+    {
+      "measure": "late share of all loans %",
+      "published": 4.4,
+      "ours": 4.357364428615001,
+      "source": "https://www.portafolio.co/economia/finanzas/por-segundo-mes-consecutivo-el-credito-muestra-cifras-reales-positivas-638326",
+      "month": "2025-06-30"
+    }
+  ]
+}

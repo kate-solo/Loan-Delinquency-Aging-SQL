@@ -1,0 +1,11 @@
+name: loan_aging
+version: "1.0.0"
+profile: loan_aging
+vars:
+  loan_file: data/raw/loan_book.parquet   # CI overrides this with the sample
+  keep_subtotals: false                   # true breaks the numbers on purpose (scripts/negative_control.sh)
+models:
+  loan_aging:
+    +materialized: table
+    staging:
+      +materialized: view

@@ -1,0 +1,33 @@
+loan_type_id,loan_type,segment
+1,Revolving credit,Consumer
+2,Credit card,Consumer
+3,Personal loan,Consumer
+4,Payroll loan,Consumer
+5,Car loan,Consumer
+6,Other consumer,Consumer
+7,"Microcredit, small",Microcredit
+8,"Microcredit, larger",Microcredit
+9,"Social housing, pesos",Housing
+10,"Social housing, indexed",Housing
+11,"Other housing, pesos",Housing
+12,"Other housing, indexed",Housing
+13,"Social housing lease, pesos",Housing
+14,"Social housing lease, indexed",Housing
+15,"Other housing lease, pesos",Housing
+16,"Other housing lease, indexed",Housing
+17,"Payroll housing loan, social",Housing
+18,"Payroll housing loan, other",Housing
+19,Large company,Business
+20,Mid-size company,Business
+21,Small company,Business
+22,Micro company,Business
+23,Government,Business
+24,Factoring,Business
+25,Financial institution,Business
+26,Foreign currency,Business
+27,Construction,Business
+28,Equipment lease,Business
+29,Small-amount loan,Consumer
+30,"Staff loan, consumer",Consumer
+31,"Staff loan, social housing",Housing
+32,"Staff loan, other housing",Housing
