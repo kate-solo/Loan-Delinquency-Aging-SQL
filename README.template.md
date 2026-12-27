@@ -19,6 +19,14 @@ opposite picture: car loans look like the problem ({{car_late}} of the balance i
 3. **Put roll rates next to the late share in the monthly report.** Consumer loans are about as often late as in {{year_first}} ({{late_first}} then, {{late_last}} now),
    but the share that slides from 30 to 60 days rose from {{roll_first}} to {{roll_last}}. The late share alone hides this.
 
+## Power BI report
+
+[![Pages of the Power BI report: payroll loans are rarely late, but 72% of their late money slides from 30 to 60 days within a month, against 42% for car loans](docs/powerbi-demo.gif)](docs/powerbi-1.png)
+
+Open `powerbi/report/LoanAging.pbix` in Power BI Desktop: the data is inside. To use the project version, open `powerbi/report/LoanAging.pbip`, set the `DataFolder` parameter to your local `powerbi/data/` folder and refresh.
+
+More pages: [call list](docs/powerbi-2.png), [since 2015](docs/powerbi-3.png). Model, measures and checks: [`powerbi/`](powerbi/MODEL.md), [notes](powerbi/REPORT_NOTES.md).
+
 ## The call list, {{last_month}}
 
 | Loan type | Late share | 30 → 60 days | 60 → 90+ days | 31-60 days late now | Likely to pass 90 days |
@@ -87,7 +95,7 @@ dbt build --profiles-dir . && python scripts/report.py
 ## Data and licence
 
 - [Distribución de cartera por producto](https://www.datos.gov.co/d/rvii-eis8), Superintendencia Financiera de Colombia, CC BY-SA 4.0: {{months}} months ({{first_month}} to
-  {{last_month}}), {{lenders}} lenders. Changes: names translated, subtotal lines removed. The small extract in `data/sample` keeps the same licence.
+  {{last_month}}), {{lenders}} lenders. Changes: names translated, subtotal lines removed. The small extract in `data/sample` and the tables in `powerbi/data` keep the same licence.
 - Code: MIT.
 
 Independent portfolio project by Kateryna Ipek. It is not affiliated with the regulator or any lender and uses no employer's data or systems.

@@ -1,0 +1,218 @@
+/// Holds the measures only.
+table 'Key Measures'
+
+	/// Money more than 30 days late as a share of the balance, last 12 months.
+	measure 'Late Share' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Late] ), SUM ( 'Loan Months'[Balance] ) ), KEEPFILTERS ( 'Month'[Is Last Year] = TRUE () ) )
+		formatString: 0.0%
+		displayFolder: 1 Rates
+
+	/// Money 31-60 days late as a share of the balance, last 12 months.
+	measure 'Late Share 31-60' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Late 31-60] ), SUM ( 'Loan Months'[Balance] ) ), KEEPFILTERS ( 'Month'[Is Last Year] = TRUE () ) )
+		formatString: 0.0%
+		displayFolder: 1 Rates
+
+	/// Money 61-90 days late as a share of the balance, last 12 months.
+	measure 'Late Share 61-90' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Late 61-90] ), SUM ( 'Loan Months'[Balance] ) ), KEEPFILTERS ( 'Month'[Is Last Year] = TRUE () ) )
+		formatString: 0.0%
+		displayFolder: 1 Rates
+
+	/// Money more than 90 days late as a share of the balance, last 12 months.
+	measure 'Late Share Over 90' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Late] ) - SUM ( 'Loan Months'[Late 31-60] ) - SUM ( 'Loan Months'[Late 61-90] ), SUM ( 'Loan Months'[Balance] ) ), KEEPFILTERS ( 'Month'[Is Last Year] = TRUE () ) )
+		formatString: 0.0%
+		displayFolder: 1 Rates
+
+	/// Share of the 31-60 day money that is 61-90 days late a month later, last 12 months.
+	measure 'Roll 30 to 60' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Next 61-90] ), SUM ( 'Loan Months'[Followed 31-60] ) ), KEEPFILTERS ( 'Month'[Is Last Year] = TRUE () ) )
+		formatString: 0%
+		displayFolder: 1 Rates
+
+	/// Share of the 61-90 day money that passes 90 days. Consumer loans: counted after three months; microcredit: after one. Blank when both are mixed.
+	measure 'Roll 60 to 90' =
+			VAR Family = SELECTEDVALUE ( 'Loan Type'[Segment] )
+			VAR Consumer = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Later 91-180] ), SUM ( 'Loan Months'[Followed 61-90 Three Months] ) ), KEEPFILTERS ( 'Month'[Is Last Year] = TRUE () ) )
+			VAR Micro = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Next 91-120] ), SUM ( 'Loan Months'[Followed 61-90] ) ), KEEPFILTERS ( 'Month'[Is Last Year] = TRUE () ) )
+			RETURN
+			    SWITCH ( Family, "Consumer", Consumer, "Microcredit", Micro )
+		formatString: 0%
+		displayFolder: 1 Rates
+
+	/// Share of the 31-60 day money that is likely to pass 90 days: the two steps multiplied.
+	measure 'Reaches 90' = [Roll 30 to 60] * [Roll 60 to 90]
+		formatString: 0%
+		displayFolder: 1 Rates
+
+	/// Money 31-60 days late in the latest month.
+	measure 'Late 31-60 Now' = CALCULATE ( SUM ( 'Loan Months'[Late 31-60] ), KEEPFILTERS ( 'Month'[Is Latest] = TRUE () ) )
+		formatString: #,0
+		displayFolder: 2 Latest month
+
+	/// Money 61-90 days late in the latest month.
+	measure 'Late 61-90 Now' = CALCULATE ( SUM ( 'Loan Months'[Late 61-90] ), KEEPFILTERS ( 'Month'[Is Latest] = TRUE () ) )
+		formatString: #,0
+		displayFolder: 2 Latest month
+
+	/// Money more than 90 days late in the latest month.
+	measure 'Late Over 90 Now' = CALCULATE ( SUM ( 'Loan Months'[Late] ) - SUM ( 'Loan Months'[Late 31-60] ) - SUM ( 'Loan Months'[Late 61-90] ), KEEPFILTERS ( 'Month'[Is Latest] = TRUE () ) )
+		formatString: #,0
+		displayFolder: 2 Latest month
+
+	/// All money lent out in the latest month.
+	measure 'Balance Now' = CALCULATE ( SUM ( 'Loan Months'[Balance] ), KEEPFILTERS ( 'Month'[Is Latest] = TRUE () ) )
+		formatString: #,0
+		displayFolder: 2 Latest month
+
+	/// Late money as a share of the balance in the latest month.
+	measure 'Late Share Now' = DIVIDE ( [Late 31-60 Now] + [Late 61-90 Now] + [Late Over 90 Now], [Balance Now] )
+		formatString: 0.0%
+		displayFolder: 2 Latest month
+
+	/// The 31-60 day money of the latest month times the share that usually passes 90 days, added up by loan type.
+	measure 'Likely Past 90' = SUMX ( VALUES ( 'Loan Type'[Loan Type] ), [Late 31-60 Now] * [Reaches 90] )
+		formatString: #,0
+		displayFolder: 2 Latest month
+
+	/// Part of all money likely to pass 90 days.
+	measure 'Share of Likely' = DIVIDE ( [Likely Past 90], CALCULATE ( [Likely Past 90], REMOVEFILTERS ( 'Loan Type' ) ) )
+		formatString: 0%
+		displayFolder: 2 Latest month
+
+	/// How many times as much payroll money as car money is likely to pass 90 days.
+	measure 'Payroll to Car' = DIVIDE ( CALCULATE ( [Likely Past 90], REMOVEFILTERS ( 'Loan Type' ), 'Loan Type'[Loan Type] = "Payroll loan" ), CALCULATE ( [Likely Past 90], REMOVEFILTERS ( 'Loan Type' ), 'Loan Type'[Loan Type] = "Car loan" ) )
+		formatString: 0.0"x"
+		displayFolder: 2 Latest month
+
+	/// Late share of the six consumer loan types.
+	measure 'Consumer Late Share by Year' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Late] ), SUM ( 'Loan Months'[Balance] ) ), 'Loan Type'[Segment] = "Consumer" )
+		formatString: 0.0%
+		displayFolder: 3 By year
+
+	/// Slide from 30 to 60 days of the six consumer loan types.
+	measure 'Consumer Roll by Year' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Next 61-90] ), SUM ( 'Loan Months'[Followed 31-60] ) ), 'Loan Type'[Segment] = "Consumer" )
+		formatString: 0%
+		displayFolder: 3 By year
+
+	/// The same slide if every loan type had kept its 2015 weight.
+	measure 'Consumer Roll Same Mix' =
+			VAR BaseYear = CALCULATE ( MIN ( 'Month'[Year] ), REMOVEFILTERS ( 'Month' ) )
+			VAR TypeList = CALCULATETABLE ( VALUES ( 'Loan Type'[Loan Type] ), 'Loan Type'[Segment] = "Consumer" )
+			VAR Mix = ADDCOLUMNS ( TypeList, "@w", CALCULATE ( SUM ( 'Loan Months'[Late 31-60] ), REMOVEFILTERS ( 'Month' ), 'Month'[Year] = BaseYear ), "@r", CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Next 61-90] ), SUM ( 'Loan Months'[Followed 31-60] ) ) ) )
+			RETURN
+			    IF ( NOT ISEMPTY ( 'Loan Months' ), DIVIDE ( SUMX ( Mix, [@w] * [@r] ), SUMX ( Mix, [@w] ) ) )
+		formatString: 0%
+		displayFolder: 3 By year
+
+	/// Slide from 30 to 60 days, payroll loans.
+	measure 'Payroll Roll by Year' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Next 61-90] ), SUM ( 'Loan Months'[Followed 31-60] ) ), 'Loan Type'[Loan Type] = "Payroll loan" )
+		formatString: 0%
+		displayFolder: 3 By year
+
+	/// Slide from 30 to 60 days, car loans.
+	measure 'Car Roll by Year' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Next 61-90] ), SUM ( 'Loan Months'[Followed 31-60] ) ), 'Loan Type'[Loan Type] = "Car loan" )
+		formatString: 0%
+		displayFolder: 3 By year
+
+	/// Late share, payroll loans.
+	measure 'Payroll Late Share by Year' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Late] ), SUM ( 'Loan Months'[Balance] ) ), 'Loan Type'[Loan Type] = "Payroll loan" )
+		formatString: 0.0%
+		displayFolder: 3 By year
+
+	/// Late share, car loans.
+	measure 'Car Late Share by Year' = CALCULATE ( DIVIDE ( SUM ( 'Loan Months'[Late] ), SUM ( 'Loan Months'[Balance] ) ), 'Loan Type'[Loan Type] = "Car loan" )
+		formatString: 0.0%
+		displayFolder: 3 By year
+
+	/// Slide from 30 to 60 days, payroll loans, last 12 months.
+	measure 'Payroll Roll' = CALCULATE ( [Roll 30 to 60], 'Loan Type'[Loan Type] = "Payroll loan" )
+		formatString: 0%
+		displayFolder: 1 Rates
+
+	/// Slide from 30 to 60 days, car loans, last 12 months.
+	measure 'Car Roll' = CALCULATE ( [Roll 30 to 60], 'Loan Type'[Loan Type] = "Car loan" )
+		formatString: 0%
+		displayFolder: 1 Rates
+
+	/// Late 31-60 Now for the loan type picked on the first page.
+	measure 'Picked 31-60' = CALCULATE ( [Late 31-60 Now], TREATAS ( VALUES ( Pick[Pick] ), 'Loan Type'[Loan Type] ) )
+		formatString: #,0
+		displayFolder: Display
+
+	/// Late 61-90 Now for the loan type picked on the first page.
+	measure 'Picked 61-90' = CALCULATE ( [Late 61-90 Now], TREATAS ( VALUES ( Pick[Pick] ), 'Loan Type'[Loan Type] ) )
+		formatString: #,0
+		displayFolder: Display
+
+	/// Late Over 90 Now for the loan type picked on the first page.
+	measure 'Picked Over 90' = CALCULATE ( [Late Over 90 Now], TREATAS ( VALUES ( Pick[Pick] ), 'Loan Type'[Loan Type] ) )
+		formatString: #,0
+		displayFolder: Display
+
+	/// Roll 30 to 60 for the loan type picked on the first page.
+	measure 'Picked Roll 30' = CALCULATE ( [Roll 30 to 60], TREATAS ( VALUES ( Pick[Pick] ), 'Loan Type'[Loan Type] ) )
+		formatString: 0%
+		displayFolder: Display
+
+	/// Roll 60 to 90 for the loan type picked on the first page.
+	measure 'Picked Roll 60' = CALCULATE ( [Roll 60 to 90], TREATAS ( VALUES ( Pick[Pick] ), 'Loan Type'[Loan Type] ) )
+		formatString: 0%
+		displayFolder: Display
+
+	/// Text under the figure.
+	measure 'Picked Note 31-60' = VAR s = CALCULATE ( DIVIDE ( [Late 31-60 Now], [Balance Now] ), TREATAS ( VALUES ( Pick[Pick] ), 'Loan Type'[Loan Type] ) ) RETURN FORMAT ( s, "0.0%" ) & " of the balance"
+		displayFolder: Display
+
+	/// Text under the figure.
+	measure 'Picked Note 61-90' = VAR s = CALCULATE ( DIVIDE ( [Late 61-90 Now], [Balance Now] ), TREATAS ( VALUES ( Pick[Pick] ), 'Loan Type'[Loan Type] ) ) RETURN FORMAT ( s, "0.0%" ) & " of the balance"
+		displayFolder: Display
+
+	/// Text under the figure.
+	measure 'Picked Note Over 90' = VAR s = CALCULATE ( DIVIDE ( [Late Over 90 Now], [Balance Now] ), TREATAS ( VALUES ( Pick[Pick] ), 'Loan Type'[Loan Type] ) ) RETURN FORMAT ( s, "0.0%" ) & " of the balance"
+		displayFolder: Display
+
+	/// Bar of the picked loan type.
+	measure 'Roll of the Pick' = IF ( SELECTEDVALUE ( 'Loan Type'[Loan Type] ) IN VALUES ( Pick[Pick] ), [Roll 30 to 60] )
+		formatString: 0%
+		displayFolder: Display
+
+	/// Bars of the other loan types.
+	measure 'Roll of the Others' = IF ( NOT SELECTEDVALUE ( 'Loan Type'[Loan Type] ) IN VALUES ( Pick[Pick] ), [Roll 30 to 60] )
+		formatString: 0%
+		displayFolder: Display
+
+	/// Bar of the picked loan type.
+	measure 'Late Share of the Pick' = IF ( SELECTEDVALUE ( 'Loan Type'[Loan Type] ) IN VALUES ( Pick[Pick] ), [Late Share] )
+		formatString: 0.0%
+		displayFolder: Display
+
+	/// Bars of the other loan types.
+	measure 'Late Share of the Others' = IF ( NOT SELECTEDVALUE ( 'Loan Type'[Loan Type] ) IN VALUES ( Pick[Pick] ), [Late Share] )
+		formatString: 0.0%
+		displayFolder: Display
+
+	/// Payroll Roll in points of a hundred, for narrow columns.
+	measure 'Payroll Points' = ROUND ( [Payroll Roll] * 100, 0 )
+		formatString: 0
+		displayFolder: Display
+
+	/// Car Roll in points of a hundred, for narrow columns.
+	measure 'Car Points' = ROUND ( [Car Roll] * 100, 0 )
+		formatString: 0
+		displayFolder: Display
+
+	/// Title text.
+	measure 'Picked Name' = "What happens to late money in " & LOWER ( SELECTEDVALUE ( Pick[Pick], "all loan" ) ) & "s?"
+		displayFolder: Display
+
+	/// Loan type with the most money likely to pass 90 days.
+	measure 'Next Call' = MAXX ( TOPN ( 1, VALUES ( 'Loan Type'[Loan Type] ), [Likely Past 90] ), 'Loan Type'[Loan Type] )
+		displayFolder: Display
+
+	column Key
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Key
+
+	partition 'Key Measures' = m
+		mode: import
+		source = #table(type table [Key = Int64.Type], {})

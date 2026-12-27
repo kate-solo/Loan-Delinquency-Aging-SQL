@@ -1,0 +1,92 @@
+/// One row per lender, loan type and month end. Amounts in Colombian pesos.
+table 'Loan Months'
+
+	column 'Month End'
+		dataType: dateTime
+		isHidden
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Month End
+
+	column 'Lender Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Lender Key
+
+	column 'Loan Type Key'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Loan Type Key
+
+	column Balance
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Balance
+
+	column Late
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Late
+
+	column 'Late 31-60'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Late 31-60
+
+	column 'Late 61-90'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Late 61-90
+
+	column 'Next 61-90'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Next 61-90
+
+	column 'Followed 31-60'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Followed 31-60
+
+	column 'Later 91-180'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Later 91-180
+
+	column 'Followed 61-90 Three Months'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Followed 61-90 Three Months
+
+	column 'Next 91-120'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Next 91-120
+
+	column 'Followed 61-90'
+		dataType: double
+		isHidden
+		summarizeBy: none
+		sourceColumn: Followed 61-90
+
+	partition 'Loan Months' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Loan Months.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Month End", type date}, {"Lender Key", Int64.Type}, {"Loan Type Key", Int64.Type}, {"Balance", type number}, {"Late", type number}, {"Late 31-60", type number}, {"Late 61-90", type number}, {"Next 61-90", type number}, {"Followed 31-60", type number}, {"Later 91-180", type number}, {"Followed 61-90 Three Months", type number}, {"Next 91-120", type number}, {"Followed 61-90", type number}})
+				in
+				    Typed

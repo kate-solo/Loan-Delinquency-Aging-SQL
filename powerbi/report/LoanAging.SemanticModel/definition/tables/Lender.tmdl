@@ -1,0 +1,32 @@
+/// One row per lender, without names. Pair marks the lenders with enough payroll and car loans to compare.
+table Lender
+
+	column 'Lender Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Lender Key
+
+	column Pair
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Pair
+		sortByColumn: 'Pair Sort'
+
+	column 'Pair Sort'
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Pair Sort
+
+	partition Lender = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Lender.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Lender Key", Int64.Type}, {"Pair", type text}, {"Pair Sort", Int64.Type}})
+				in
+				    Typed

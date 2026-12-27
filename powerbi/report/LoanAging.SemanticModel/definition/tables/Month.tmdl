@@ -1,0 +1,42 @@
+/// One row per month end, January 2015 to October 2026.
+table Month
+
+	column 'Month End'
+		dataType: dateTime
+		isKey
+		formatString: yyyy-mm-dd
+		summarizeBy: none
+		sourceColumn: Month End
+
+	column Year
+		dataType: int64
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Year
+
+	column Month
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Month
+		sortByColumn: 'Month End'
+
+	column 'Is Latest'
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: Is Latest
+
+	column 'Is Last Year'
+		dataType: boolean
+		isHidden
+		summarizeBy: none
+		sourceColumn: Is Last Year
+
+	partition Month = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Month.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Month End", type date}, {"Year", Int64.Type}, {"Month", type text}, {"Is Latest", type logical}, {"Is Last Year", type logical}})
+				in
+				    Typed

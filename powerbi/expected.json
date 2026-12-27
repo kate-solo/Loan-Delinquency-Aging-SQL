@@ -1,0 +1,273 @@
+{
+ "By loan type": {
+  "Loan Type = Car loan": {
+   "Late Share": 0.06987525311968587,
+   "Roll 30 to 60": 0.4225794074821642,
+   "Roll 60 to 90": 0.44763430587305264,
+   "Reaches 90": 0.18916103974452445,
+   "Late 31-60 Now": 447561260474.57,
+   "Late 61-90 Now": 194700817518.57,
+   "Late Over 90 Now": 878095430619.4797,
+   "Late Share Now": 0.06336393438500282,
+   "Late Share 31-60": 0.019551605956756306,
+   "Late Share 61-90": 0.008269554467032834,
+   "Late Share Over 90": 0.04205409269589676,
+   "Likely Past 90": 84661153380.7396,
+   "Share of Likely": 0.06122675613605769
+  },
+  "Loan Type = Credit card": {
+   "Late Share": 0.05055389306227487,
+   "Roll 30 to 60": 0.661455145012245,
+   "Roll 60 to 90": 0.7134149373158387,
+   "Reaches 90": 0.4718919808161498,
+   "Late 31-60 Now": 671193171328.81,
+   "Late 61-90 Now": 482789551284.5901,
+   "Late Over 90 Now": 1151583247471.8489,
+   "Late Share Now": 0.04907261305914651,
+   "Late Share 31-60": 0.013623439689812987,
+   "Late Share 61-90": 0.008830631299734885,
+   "Late Share Over 90": 0.028099822072726995,
+   "Likely Past 90": 316730675128.6256,
+   "Share of Likely": 0.22905891347472523
+  },
+  "Loan Type = Microcredit, larger": {
+   "Late Share": 0.06009031019718996,
+   "Roll 30 to 60": 0.6404646240739591,
+   "Roll 60 to 90": 0.7976444173367447,
+   "Reaches 90": 0.5108630318942704,
+   "Late 31-60 Now": 72733755212.11,
+   "Late 61-90 Now": 45874806473.55001,
+   "Late Over 90 Now": 338559528891.9098,
+   "Late Share Now": 0.05600271047630102,
+   "Late Share 31-60": 0.009637658709616725,
+   "Late Share 61-90": 0.00607895302309809,
+   "Late Share Over 90": 0.04437369846447517,
+   "Likely Past 90": 37156986708.71421,
+   "Share of Likely": 0.02687184940339762
+  },
+  "Loan Type = Microcredit, small": {
+   "Late Share": 0.07017339754952995,
+   "Roll 30 to 60": 0.7210768997633596,
+   "Roll 60 to 90": 0.8338187754048769,
+   "Reaches 90": 0.6012474575334297,
+   "Late 31-60 Now": 245882584517.88004,
+   "Late 61-90 Now": 173705114491.22998,
+   "Late Over 90 Now": 851000000299.6898,
+   "Late Share Now": 0.06824987810662675,
+   "Late Share 31-60": 0.013501055506916028,
+   "Late Share 61-90": 0.009545480060679182,
+   "Late Share Over 90": 0.047126861981934776,
+   "Likely Past 90": 147836278793.12402,
+   "Share of Likely": 0.10691486506239904
+  },
+  "Loan Type = Other consumer": {
+   "Late Share": 0.1910420297639771,
+   "Roll 30 to 60": 0.5740299366851002,
+   "Roll 60 to 90": 0.6066232437009342,
+   "Reaches 90": 0.34821990217335735,
+   "Late 31-60 Now": 106875529432.45999,
+   "Late 61-90 Now": 61712210230.79001,
+   "Late Over 90 Now": 184356503817.88,
+   "Late Share Now": 0.1861554780634355,
+   "Late Share 31-60": 0.058286883353127095,
+   "Late Share 61-90": 0.0345198559196776,
+   "Late Share Over 90": 0.09823529049117244,
+   "Likely Past 90": 37216186403.69699,
+   "Share of Likely": 0.026914662489958576
+  },
+  "Loan Type = Payroll loan": {
+   "Late Share": 0.026820684889374943,
+   "Roll 30 to 60": 0.7157711954513284,
+   "Roll 60 to 90": 0.6709635403900457,
+   "Reaches 90": 0.48025637540923866,
+   "Late 31-60 Now": 456121813867.26013,
+   "Late 61-90 Now": 329227676022.7,
+   "Late Over 90 Now": 1509953512967.8289,
+   "Late Share Now": 0.027304823718880464,
+   "Late Share 31-60": 0.005413422445405262,
+   "Late Share 61-90": 0.0038459298934800886,
+   "Late Share Over 90": 0.017561332550489566,
+   "Likely Past 90": 219055409072.97775,
+   "Share of Likely": 0.15842038025726696
+  },
+  "Loan Type = Personal loan": {
+   "Late Share": 0.0682169684368324,
+   "Roll 30 to 60": 0.6313676342905383,
+   "Roll 60 to 90": 0.6665810226677041,
+   "Reaches 90": 0.42085768334467605,
+   "Late 31-60 Now": 1186920814249.1003,
+   "Late 61-90 Now": 746305261949.38,
+   "Late Over 90 Now": 2414419974336.8066,
+   "Late Share Now": 0.06275374033879273,
+   "Late Share 31-60": 0.01776353723244045,
+   "Late Share 61-90": 0.011149191178066994,
+   "Late Share Over 90": 0.03930424002632492,
+   "Likely Past 90": 499524744198.45294,
+   "Share of Likely": 0.36125517401612905
+  },
+  "Loan Type = Revolving credit": {
+   "Late Share": 0.0518037948001978,
+   "Roll 30 to 60": 0.6719396174078389,
+   "Roll 60 to 90": 0.6377598655966168,
+   "Reaches 90": 0.42853612008706543,
+   "Late 31-60 Now": 94662311875.09,
+   "Late 61-90 Now": 63989537254.619995,
+   "Late Over 90 Now": 148414781859.49033,
+   "Late Share Now": 0.05494805703434698,
+   "Late Share 31-60": 0.01493688003339866,
+   "Late Share 61-90": 0.009748470487490907,
+   "Late Share Over 90": 0.02711844427930819,
+   "Likely Past 90": 40566219849.422806,
+   "Share of Likely": 0.02933739916006582
+  }
+ },
+ "By year": {
+  "Year = 2015": {
+   "Consumer Late Share by Year": 0.046976380637277555,
+   "Consumer Roll by Year": 0.5229050732137762,
+   "Consumer Roll Same Mix": 0.5229129634498212,
+   "Payroll Roll by Year": 0.5664290760239294,
+   "Car Roll by Year": 0.4564936733947751,
+   "Payroll Late Share by Year": 0.020407307100481675,
+   "Car Late Share by Year": 0.05692096507401772
+  },
+  "Year = 2016": {
+   "Consumer Late Share by Year": 0.049797036791666534,
+   "Consumer Roll by Year": 0.5423559332332956,
+   "Consumer Roll Same Mix": 0.5425734249834724,
+   "Payroll Roll by Year": 0.6032588415423293,
+   "Car Roll by Year": 0.4845718947509334,
+   "Payroll Late Share by Year": 0.023202602377975987,
+   "Car Late Share by Year": 0.06258568989775615
+  },
+  "Year = 2017": {
+   "Consumer Late Share by Year": 0.05824688176843582,
+   "Consumer Roll by Year": 0.5558985696328564,
+   "Consumer Roll Same Mix": 0.5566605505614493,
+   "Payroll Roll by Year": 0.6043129286359298,
+   "Car Roll by Year": 0.490131933376144,
+   "Payroll Late Share by Year": 0.02615817460314405,
+   "Car Late Share by Year": 0.07449452655953073
+  },
+  "Year = 2018": {
+   "Consumer Late Share by Year": 0.05861977847287648,
+   "Consumer Roll by Year": 0.5696723691248197,
+   "Consumer Roll Same Mix": 0.5713172216022157,
+   "Payroll Roll by Year": 0.6222972007512588,
+   "Car Roll by Year": 0.4967074693017418,
+   "Payroll Late Share by Year": 0.026661800907229485,
+   "Car Late Share by Year": 0.08209654678910049
+  },
+  "Year = 2019": {
+   "Consumer Late Share by Year": 0.05169441875495219,
+   "Consumer Roll by Year": 0.5735164770611637,
+   "Consumer Roll Same Mix": 0.574775740097576,
+   "Payroll Roll by Year": 0.6239384595187378,
+   "Car Roll by Year": 0.4919205637374483,
+   "Payroll Late Share by Year": 0.0250274116916181,
+   "Car Late Share by Year": 0.07171995200608025
+  },
+  "Year = 2020": {
+   "Consumer Late Share by Year": 0.04730371796864437,
+   "Consumer Roll by Year": 0.5700166263186242,
+   "Consumer Roll Same Mix": 0.5674323258652721,
+   "Payroll Roll by Year": 0.5830624348969042,
+   "Car Roll by Year": 0.481721261761903,
+   "Payroll Late Share by Year": 0.024278904666811645,
+   "Car Late Share by Year": 0.06754008255530261
+  },
+  "Year = 2021": {
+   "Consumer Late Share by Year": 0.054991629870434544,
+   "Consumer Roll by Year": 0.6134485551635904,
+   "Consumer Roll Same Mix": 0.6120345655977983,
+   "Payroll Roll by Year": 0.6259047528455378,
+   "Car Roll by Year": 0.5079612061301462,
+   "Payroll Late Share by Year": 0.02408523757083069,
+   "Car Late Share by Year": 0.0662800741750564
+  },
+  "Year = 2022": {
+   "Consumer Late Share by Year": 0.04823746558683547,
+   "Consumer Roll by Year": 0.6143533961685244,
+   "Consumer Roll Same Mix": 0.6103419808757569,
+   "Payroll Roll by Year": 0.6469758649876919,
+   "Car Roll by Year": 0.4642369370076596,
+   "Payroll Late Share by Year": 0.02393264539980308,
+   "Car Late Share by Year": 0.058072709716261994
+  },
+  "Year = 2023": {
+   "Consumer Late Share by Year": 0.0742427060132903,
+   "Consumer Roll by Year": 0.6531645375626578,
+   "Consumer Roll Same Mix": 0.6457507548452655,
+   "Payroll Roll by Year": 0.664647618165115,
+   "Car Roll by Year": 0.5018011378115075,
+   "Payroll Late Share by Year": 0.02806781047917078,
+   "Car Late Share by Year": 0.07797439659242093
+  },
+  "Year = 2024": {
+   "Consumer Late Share by Year": 0.07898579446226378,
+   "Consumer Roll by Year": 0.6255756411224888,
+   "Consumer Roll Same Mix": 0.6266624998200068,
+   "Payroll Roll by Year": 0.6817832852650206,
+   "Car Roll by Year": 0.4726627864486134,
+   "Payroll Late Share by Year": 0.030704027648742225,
+   "Car Late Share by Year": 0.09714423638868525
+  },
+  "Year = 2025": {
+   "Consumer Late Share by Year": 0.059014933245029544,
+   "Consumer Roll by Year": 0.6119154220217097,
+   "Consumer Roll Same Mix": 0.6135525647437472,
+   "Payroll Roll by Year": 0.7120178177083548,
+   "Car Roll by Year": 0.43497413134397206,
+   "Payroll Late Share by Year": 0.027754125120276477,
+   "Car Late Share by Year": 0.08562543356896474
+  },
+  "Year = 2026": {
+   "Consumer Late Share by Year": 0.049705912930060804,
+   "Consumer Roll by Year": 0.6188461945971421,
+   "Consumer Roll Same Mix": 0.6165987515747109,
+   "Payroll Roll by Year": 0.7127579029369716,
+   "Car Roll by Year": 0.41945629503028387,
+   "Payroll Late Share by Year": 0.026989532595446723,
+   "Car Late Share by Year": 0.06850734746854399
+  }
+ },
+ "By lender": {
+  "Pair = Lender 1": {
+   "Payroll Roll": 0.8602522995310187,
+   "Car Roll": 0.4108867895422991
+  },
+  "Pair = Lender 2": {
+   "Payroll Roll": 0.7835985151018302,
+   "Car Roll": 0.38069770283365295
+  },
+  "Pair = Lender 3": {
+   "Payroll Roll": 0.786926103900724,
+   "Car Roll": 0.4812174775753576
+  },
+  "Pair = Lender 4": {
+   "Payroll Roll": 0.6884977363996031,
+   "Car Roll": 0.4118476110241441
+  },
+  "Pair = Lender 5": {
+   "Payroll Roll": 0.7629984724731721,
+   "Car Roll": 0.49678473562187797
+  },
+  "Pair = Lender 6": {
+   "Payroll Roll": 0.6877616058201454,
+   "Car Roll": 0.4274833483138356
+  },
+  "Pair = Lender 7": {
+   "Payroll Roll": 0.680623589405196,
+   "Car Roll": 0.5204571104497634
+  }
+ },
+ "By month": {
+  "total": {
+   "Late 31-60 Now": 3281951240957.281,
+   "Likely Past 90": 1382747653535.754,
+   "Payroll to Car": 2.5874370986636337,
+   "Share of Likely": 1.0
+  }
+ },
+ "Allowed gap": "rates 0.000001, money 1 peso"
+}

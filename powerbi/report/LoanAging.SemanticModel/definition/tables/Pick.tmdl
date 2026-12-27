@@ -1,0 +1,32 @@
+/// Loan type to look at on the first page. Not related to other tables, so the comparison charts keep all types.
+table Pick
+
+	column Sort
+		dataType: int64
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Sort
+
+	column Pick
+		dataType: string
+		isHidden
+		summarizeBy: none
+		sourceColumn: Pick
+		sortByColumn: Sort
+
+	column Loan
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Loan
+		sortByColumn: Sort
+
+	partition Pick = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Pick.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Sort", Int64.Type}, {"Pick", type text}}),
+				    Added1 = Table.AddColumn(Typed, "Loan", each Text.Replace([Pick], "Microcredit", "Micro"), type text)
+				in
+				    Added1

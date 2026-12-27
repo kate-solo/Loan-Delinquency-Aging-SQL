@@ -1,0 +1,11 @@
+relationship 'Loan Months to Month'
+	fromColumn: 'Loan Months'.'Month End'
+	toColumn: Month.'Month End'
+
+relationship 'Loan Months to Loan Type'
+	fromColumn: 'Loan Months'.'Loan Type Key'
+	toColumn: 'Loan Type'.'Loan Type Key'
+
+relationship 'Loan Months to Lender'
+	fromColumn: 'Loan Months'.'Lender Key'
+	toColumn: Lender.'Lender Key'

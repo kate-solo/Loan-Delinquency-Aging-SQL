@@ -1,0 +1,30 @@
+/// The eight loan types whose 30, 60 and 90 day steps can be followed.
+table 'Loan Type'
+
+	column 'Loan Type Key'
+		dataType: int64
+		isKey
+		isHidden
+		formatString: 0
+		summarizeBy: none
+		sourceColumn: Loan Type Key
+
+	column 'Loan Type'
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Loan Type
+		sortByColumn: 'Loan Type Key'
+
+	column Segment
+		dataType: string
+		summarizeBy: none
+		sourceColumn: Segment
+
+	partition 'Loan Type' = m
+		mode: import
+		source =
+				let
+				    Source = Parquet.Document(File.Contents(DataFolder & "Loan Type.parquet")),
+				    Typed = Table.TransformColumnTypes(Source, {{"Loan Type Key", Int64.Type}, {"Loan Type", type text}, {"Segment", type text}})
+				in
+				    Typed
